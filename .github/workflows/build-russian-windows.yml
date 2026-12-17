@@ -1,0 +1,51 @@
+name: Build Russian Windows launcher
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+env:
+  CARGO_TERM_COLOR: always
+
+jobs:
+  build:
+    runs-on: windows-latest
+    timeout-minutes: 90
+    steps:
+      - name: Checkout source
+        uses: actions/checkout@v4
+
+      - name: Install pnpm
+        uses: pnpm/action-setup@v4
+        with:
+          version: 10
+          run_install: false
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+          cache-dependency-path: launcher/pnpm-lock.yaml
+
+      - name: Install Rust toolchain
+        shell: pwsh
+        run: rustup toolchain install
+
+      - name: Install frontend dependencies
+        working-directory: launcher
+        run: pnpm install --frozen-lockfile
+
+      - name: Build Windows launcher
+        working-directory: launcher
+        run: pnpm tauri build --no-bundle
+
+      - name: Upload launcher executable
+        uses: actions/upload-artifact@v4
+        with:
+          name: VODKA-RDNA-Russian-Windows
+          path: launcher/src-tauri/target/release/larp-launcher.exe
+          if-no-files-found: error
+          retention-days: 14
