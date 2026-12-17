@@ -1810,20 +1810,20 @@ function renderLaunchFieldRow(field: LaunchFieldMeta): string {
         <div class="setting-path-head">
           <div class="setting-info">
             <div class="setting-label-row">
-              <label class="setting-label" for="${id}">${esc(field.label)}</label>
+              <label class="setting-label" for="${id}">${esc(t(field.label))}</label>
               <span class="mod-dot" title="Modified from default"></span>
             </div>
-            <p class="setting-desc">${esc(desc)}</p>
+            <p class="setting-desc">${esc(t(desc))}</p>
           </div>
           <button type="button" class="btn sm icon-only ghost revert-btn"
             data-revert-kind="option" data-revert-key="${esc(field.key)}"
-            title="Clear ${esc(field.label)}" aria-label="Clear ${esc(field.label)}">${icons.revert}</button>
+            title="${esc(t('Clear'))} ${esc(t(field.label))}" aria-label="${esc(t('Clear'))} ${esc(t(field.label))}">${icons.revert}</button>
         </div>
         <div class="path-input-group">
           <input class="input" id="${id}" data-path="mfgUnlocker" spellcheck="false"
-            value="${esc(strVal)}" placeholder="Auto · uses built-in mfg/MFGUnlocker.dll" title="${esc(strVal)}">
+            value="${esc(strVal)}" placeholder="${esc(t('Auto · uses built-in mfg/MFGUnlocker.dll'))}" title="${esc(strVal)}">
           ${strVal ? `<button type="button" class="btn sm icon-only ghost" data-clear-path="mfgUnlocker" title="Clear override" aria-label="Clear override">${icons.close}</button>` : ''}
-          <button type="button" class="btn sm" data-pick="mfgUnlocker">${icons.folder}<span>Browse</span></button>
+          <button type="button" class="btn sm" data-pick="mfgUnlocker">${icons.folder}<span>${esc(t('Browse'))}</span></button>
         </div>
       </div>`
   }
@@ -1895,7 +1895,7 @@ function renderPathSettingRow(key: keyof Paths): string {
   const stateCls = st.state === 'ok' ? 'ok' : st.state === 'optional' ? '' : 'warn'
   const clearBtn =
     field.optional && val
-      ? `<button type="button" class="btn sm icon-only ghost" data-clear-path="${field.key}" title="Clear ${esc(field.label)}" aria-label="Clear ${esc(field.label)}">${icons.close}</button>`
+      ? `<button type="button" class="btn sm icon-only ghost" data-clear-path="${field.key}" title="${esc(t('Clear'))} ${esc(t(field.label))}" aria-label="${esc(t('Clear'))} ${esc(t(field.label))}">${icons.close}</button>`
       : ''
 
   return `
@@ -1904,17 +1904,17 @@ function renderPathSettingRow(key: keyof Paths): string {
         <div class="setting-info">
           <div class="setting-label-row">
             <span class="dot ${dotCls}" id="path-dot-${field.key}"></span>
-            <label class="setting-label" for="path-${field.key}">${esc(field.label)}</label>
+            <label class="setting-label" for="path-${field.key}">${esc(t(field.label))}</label>
             <span class="path-state-inline ${stateCls}" id="path-state-${field.key}">${esc(st.detail)}</span>
           </div>
-          <p class="setting-desc">${esc(field.help)}</p>
+          <p class="setting-desc">${esc(t(field.help))}</p>
         </div>
       </div>
       <div class="path-input-group">
         <input class="input" id="path-${field.key}" data-path="${field.key}" spellcheck="false"
-          value="${esc(val)}" placeholder="${esc(field.help)}" title="${esc(val)}">
+          value="${esc(val)}" placeholder="${esc(t(field.help))}" title="${esc(val)}">
         ${clearBtn}
-        <button type="button" class="btn sm" data-pick="${field.key}">${icons.folder}<span>Browse</span></button>
+        <button type="button" class="btn sm" data-pick="${field.key}">${icons.folder}<span>${esc(t('Browse'))}</span></button>
       </div>
     </div>`
 }
