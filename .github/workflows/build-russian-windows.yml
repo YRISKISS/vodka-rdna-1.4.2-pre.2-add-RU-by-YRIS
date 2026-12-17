@@ -1,6 +1,8 @@
 name: Build Russian Windows launcher
 
 on:
+  push:
+    branches: [main]
   workflow_dispatch:
 
 permissions:
@@ -27,8 +29,6 @@ jobs:
         uses: actions/setup-node@v4
         with:
           node-version: 22
-          cache: pnpm
-          cache-dependency-path: launcher/pnpm-lock.yaml
 
       - name: Install Rust toolchain
         shell: pwsh
