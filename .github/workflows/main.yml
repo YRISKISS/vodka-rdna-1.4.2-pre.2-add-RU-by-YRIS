@@ -1,21 +1,23 @@
+
 name: Build Russian Windows launcher
 
 on:
-  workflow_dispatch:
+  push:
+    branches:
+      - main
 
 jobs:
   build:
     runs-on: windows-latest
-
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
 
-      - name: Show project files
+      - name: Check project files
         run: Get-ChildItem -Force
-
-      - name: Build information
-        run: |
-          Write-Host "Repository downloaded successfully"
-          Write-Host "Next step: configure the VODKA RDNA build"
         shell: pwsh
+
+      - name: Test completed
+        run: Write-Host "Windows runner works!"
+        shell: pwsh
+  
